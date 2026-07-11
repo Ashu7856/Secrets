@@ -26,7 +26,7 @@ app.set("view engine", "ejs");
 app.use(bodyParser.urlencoded({extended: true}));
 
 app.use(session({
-    secret: "Our little secret.",
+    secret: process.env.SESSION_SECRET || "Our little secret.",
     resave: false,
     saveUninitialized:false
 }));
@@ -80,7 +80,7 @@ passport.deserializeUser((user, cb) => {
 passport.use(new GoogleStrategy({
     clientID: process.env.CLIENT_ID,
     clientSecret: process.env.CLIENT_SECRET,
-    callbackURL: "https://incognitoinbox.onrender.com/auth/google/secrets"
+    callbackURL: process.env.CALLBACK_URL || "http://localhost:3000/auth/google/secrets"
   },
   (accessToken, refreshToken, profile, cb) => {
     User.findOrCreate({ googleId: profile.id }, (err, user) => {
